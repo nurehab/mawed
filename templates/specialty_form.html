@@ -1,0 +1,45 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'تعديل تخصص' if spec else 'إضافة تخصص' }}{% endblock %}
+{% block admin %}
+<div class="crumb"><a href="{{ url_for('admin_specialties') }}">التخصصات</a> / {{ 'تعديل' if spec else 'إضافة' }}</div>
+<form class="box" method="post" enctype="multipart/form-data" style="max-width:720px">
+  <h4 class="mb-4">{{ 'تعديل تخصص' if spec else 'إضافة تخصص جديد' }}</h4>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="name">اسم التخصص</label>
+      <input class="form-control" id="name" name="name" value="{{ form.name or '' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="doctor">اسم الدكتور</label>
+      <input class="form-control" id="doctor" name="doctor" value="{{ form.doctor or '' }}" placeholder="د. ..." required>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">الوصف</label>
+      <textarea class="form-control" id="description" name="description" rows="3">{{ form.description or '' }}</textarea>
+    </div>
+    <div class="col-md-8">
+      <label class="form-label" for="link">لينك العيادة</label>
+      <input class="form-control ltr" id="link" name="link" type="url" value="{{ form.link or '' }}" placeholder="https://maps.google.com/...">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="price">سعر الكشف (جنيه)</label>
+      <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.price or '' }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="icon">الأيقونة</label>
+      <select class="form-select" id="icon" name="icon">
+        {% for i in icons %}<option value="{{ i }}" {{ 'selected' if form.icon == i }}>{{ i }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="image">صورة الدكتور (اختياري)</label>
+      <input class="form-control" id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp">
+      {% if spec and spec.image %}<div class="form-text">فيه صورة حالية، ارفع صورة جديدة لو عايز تغيّرها.</div>{% endif %}
+    </div>
+  </div>
+  <div class="d-flex gap-2 mt-4">
+    <button class="btn btn-main">{{ 'حفظ التعديل' if spec else 'إضافة' }}</button>
+    <a class="btn btn-line" href="{{ url_for('admin_specialties') }}">رجوع</a>
+  </div>
+</form>
+{% endblock %}

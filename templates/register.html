@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}حساب جديد{% endblock %}
+{% block content %}
+<section class="auth">
+  <form class="box" method="post">
+    <h3 class="mb-1">إنشاء حساب</h3>
+    <p class="text-muted mb-4">بياناتك بتظهر للعيادة عشان تتواصل معاك بخصوص الحجز.</p>
+    <div class="mb-3">
+      <label class="form-label" for="name">الاسم</label>
+      <input class="form-control" id="name" name="name" value="{{ form.name }}" minlength="3" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="phone">رقم الهاتف</label>
+      <input class="form-control ltr" id="phone" name="phone" value="{{ form.phone }}" pattern="[0-9]{11}" placeholder="01xxxxxxxxx" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="email">البريد الإلكتروني</label>
+      <input class="form-control ltr" id="email" name="email" type="email" value="{{ form.email }}" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="password">كلمة المرور</label>
+      <div class="input-group">
+        <input class="form-control" id="password" name="password" type="password" minlength="6" required>
+        <button class="btn btn-line show-pass" type="button" data-target="password"><i class="bi bi-eye"></i></button>
+      </div>
+      <div class="form-text">6 أحرف على الأقل.</div>
+    </div>
+    <button class="btn btn-main w-100">إنشاء الحساب</button>
+    <p class="text-center mt-3 mb-0">عندك حساب؟ <a href="{{ url_for('login') }}">سجّل دخول</a></p>
+  </form>
+</section>
+{% endblock %}

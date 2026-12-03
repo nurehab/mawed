@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}حجوزاتي{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="container">
+    <h1>حجوزاتي</h1>
+    <p>تابع حالة حجوزاتك، وتقدر تلغي الحجز طالما لسه قيد المراجعة.</p>
+  </div>
+</div>
+<section class="section pt-4">
+  <div class="container">
+    {% if bookings %}
+    <div class="table-box">
+      <table class="table">
+        <thead><tr><th>التخصص</th><th>الدكتور</th><th>المريض</th><th>الموعد</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td>{{ b.spec_name }}</td>
+            <td>{{ b.doctor }}</td>
+            <td>{{ b.patient_name }} <small class="text-muted">({{ b.age }} سنة)</small></td>
+            <td><span class="ltr">{{ b.day }} · {{ b.time }}</span></td>
+            <td><span class="badge-st st-{{ b.status }}">{{ STATUSES[b.status] }}</span></td>
+            <td class="text-nowrap">
+              {% if b.link %}<a class="btn btn-line btn-sm" href="{{ b.link }}" target="_blank" title="موقع العيادة"><i class="bi bi-geo-alt"></i></a>{% endif %}
+              {% if b.status == 'pending' %}
+              <form method="post" class="d-inline" onsubmit="return confirm('إلغاء هذا الحجز؟')">
+                <input type="hidden" name="action" value="cancel_booking">
+                <input type="hidden" name="booking_id" value="{{ b.id }}">
+                <button class="btn btn-danger-line btn-sm">إلغاء</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="box empty"><i class="bi bi-calendar-x"></i>لا توجد حجوزات بعد.<br><a class="btn btn-main mt-3" href="{{ url_for('specialties') }}">احجز أول موعد</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

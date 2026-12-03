@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% set ep = request.endpoint %}
+<div class="admin-nav">
+  <div class="container">
+    <a class="{{ 'active' if ep == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-calendar-check me-1"></i>الحجوزات</a>
+    <a class="{{ 'active' if ep in ['admin_specialties', 'specialty_form'] }}" href="{{ url_for('admin_specialties') }}"><i class="bi bi-hospital me-1"></i>التخصصات</a>
+    <a class="{{ 'active' if ep == 'admin_patients' }}" href="{{ url_for('admin_patients') }}"><i class="bi bi-people me-1"></i>المرضى</a>
+  </div>
+</div>
+<section class="section pt-4">
+  <div class="container">{% block admin %}{% endblock %}</div>
+</section>
+{% endblock %}

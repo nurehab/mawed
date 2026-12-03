@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<section class="auth">
+  <form class="box" method="post">
+    <h3 class="mb-1">تسجيل الدخول</h3>
+    <p class="text-muted mb-4">ادخل على حسابك عشان تحجز وتتابع حجوزاتك.</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="mb-3">
+      <label class="form-label" for="email">البريد الإلكتروني</label>
+      <input class="form-control ltr" id="email" name="email" type="email" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="password">كلمة المرور</label>
+      <div class="input-group">
+        <input class="form-control" id="password" name="password" type="password" required>
+        <button class="btn btn-line show-pass" type="button" data-target="password"><i class="bi bi-eye"></i></button>
+      </div>
+    </div>
+    <button class="btn btn-main w-100">دخول</button>
+    <p class="text-center mt-3 mb-0">ليس لديك حساب؟ <a href="{{ url_for('register') }}">سجّل الآن</a></p>
+    {% if DEMO %}
+    <div class="demo mt-4">
+      مريض تجريبي: <span class="ltr">sara@mail.com / Sara@123</span><br>
+      الإدارة: <span class="ltr">{{ ADMIN_EMAIL }} / {{ ADMIN_PASSWORD }}</span>
+    </div>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}حجز موعد{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="container">
+    <div class="crumb"><a href="{{ url_for('specialties') }}">التخصصات</a> / حجز موعد</div>
+    <h1>حجز موعد – {{ spec.name }}</h1>
+    <p>مع {{ spec.doctor }} · سعر الكشف {{ spec.price }} جنيه</p>
+  </div>
+</div>
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <form class="box" method="post">
+          <h5 class="mb-3">بيانات المريض</h5>
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label" for="patient_name">اسم المريض</label>
+              <input class="form-control" id="patient_name" name="patient_name" value="{{ form.patient_name }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="age">السن</label>
+              <input class="form-control" id="age" name="age" type="number" min="1" max="119" value="{{ form.age }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="chronic">الأمراض المزمنة</label>
+              <input class="form-control" id="chronic" name="chronic" value="{{ form.chronic }}" placeholder="مثال: سكر، ضغط (اتركه فارغًا لو لا يوجد)">
+            </div>
+          </div>
+
+          <h5 class="mt-4 mb-3">الموعد</h5>
+          <div class="mb-3" style="max-width:260px">
+            <label class="form-label" for="day">اليوم</label>
+            <input class="form-control" id="day" name="day" type="date" min="{{ today }}" value="{{ form.day }}" required>
+          </div>
+          {% if form.day %}
+          <label class="form-label">الساعة <span class="text-muted fw-normal small">(المواعيد المشطوبة غير متاحة)</span></label>
+          <div class="slots">
+            {% for t in slots %}
+            <div>
+              <input type="radio" name="time" id="t{{ loop.index }}" value="{{ t }}" {{ 'disabled' if t in taken or (form.day == today and t <= now_time) }} {{ 'checked' if form.time == t }} required>
+              <label for="t{{ loop.index }}">{{ t }}</label>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="text-muted small"><i class="bi bi-calendar3 me-1"></i>اختر اليوم أولًا لعرض المواعيد المتاحة.</p>
+          {% endif %}
+
+          <button class="btn btn-main mt-4" {{ 'disabled' if not form.day }}>تأكيد الحجز</button>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <div>{% set s = spec %}{% include "_spec_card.html" %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

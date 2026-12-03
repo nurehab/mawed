@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | موعد</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <script>document.documentElement.dataset.bsTheme = localStorage.getItem('theme') || 'light';</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.rtl.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="topline d-none d-md-block">
+    <div class="container">
+      <span><i class="bi bi-telephone me-1"></i>19000</span>
+      <span><i class="bi bi-clock me-1"></i>السبت – الخميس: 10 ص – 9 م</span>
+      <span><i class="bi bi-geo-alt me-1"></i>الإسكندرية – سموحة</span>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
+        <span>موعد<small>حجز مواعيد العيادات</small></span>
+      </a>
+      <div class="d-flex gap-2 order-lg-last">
+        <button class="icon-btn theme-btn" type="button" title="الوضع الليلي"><i class="bi bi-circle-half"></i></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        {% set ep = request.endpoint %}
+        <ul class="navbar-nav ms-auto me-lg-4">
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'index' }}" href="{{ url_for('index') }}">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep in ['specialties', 'book'] }}" href="{{ url_for('specialties') }}">التخصصات</a></li>
+          {% if session.user_id %}<li class="nav-item"><a class="nav-link {{ 'active' if ep == 'my_bookings' }}" href="{{ url_for('my_bookings') }}">حجوزاتي</a></li>{% endif %}
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'about' }}" href="{{ url_for('about') }}">من نحن</a></li>
+        </ul>
+        <div class="d-flex gap-2 py-2 py-lg-0">
+          {% if session.is_admin %}
+            <a class="btn btn-main btn-sm" href="{{ url_for('admin_dashboard') }}">لوحة التحكم</a>
+            <a class="btn btn-line btn-sm" href="{{ url_for('logout') }}">خروج</a>
+          {% elif session.user_id %}
+            <span class="align-self-center text-muted small"><i class="bi bi-person me-1"></i>{{ session.user_name }}</span>
+            <a class="btn btn-line btn-sm" href="{{ url_for('logout') }}">خروج</a>
+          {% else %}
+            <a class="btn btn-line btn-sm" href="{{ url_for('login') }}">دخول</a>
+            <a class="btn btn-main btn-sm" href="{{ url_for('register') }}">حساب جديد</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-box">
+    {% for category, message in messages %}
+    <div class="flash {{ category }}"><span>{{ message }}</span><button type="button">&times;</button></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span>© {{ year }} موعد – نظام حجز مواعيد العيادات</span>
+      <span><a href="{{ url_for('specialties') }}">التخصصات</a> · <a href="{{ url_for('about') }}">من نحن</a> · <a href="#">للأعلى</a></span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

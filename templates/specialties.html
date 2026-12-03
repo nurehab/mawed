@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}التخصصات{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="container">
+    <div class="crumb"><a href="{{ url_for('index') }}">الرئيسية</a> / التخصصات</div>
+    <h1>التخصصات والأطباء</h1>
+    <p>ابحث عن التخصص اللي محتاجه واحجز مباشرة.</p>
+  </div>
+</div>
+<section class="section pt-4">
+  <div class="container">
+    <form class="search-form mb-4" method="get">
+      <input class="form-control" name="q" value="{{ q }}" placeholder="مثال: العيون، د. أحمد">
+      <button class="btn btn-main"><i class="bi bi-search"></i>بحث</button>
+      {% if q %}<a class="btn btn-line" href="{{ url_for('specialties') }}">إلغاء</a>{% endif %}
+    </form>
+    {% if specialties %}
+    <div class="row g-3">
+      {% for s in specialties %}<div class="col-md-6 col-lg-4">{% include "_spec_card.html" %}</div>{% endfor %}
+    </div>
+    {% else %}
+    <div class="empty"><i class="bi bi-search"></i>لا توجد نتائج لـ «{{ q }}».</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

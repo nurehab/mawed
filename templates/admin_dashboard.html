@@ -1,0 +1,53 @@
+{% extends "admin_base.html" %}
+{% block title %}الحجوزات{% endblock %}
+{% block admin %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="stat"><b>{{ today_count }}</b><small>حجوزات اليوم</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat"><b style="color:var(--warn)">{{ counts.pending }}</b><small>قيد المراجعة</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat"><b style="color:var(--ok)">{{ counts.confirmed }}</b><small>مؤكد</small></div></div>
+  <div class="col-6 col-lg-3"><div class="stat"><b style="color:var(--off)">{{ counts.cancelled }}</b><small>ملغي</small></div></div>
+</div>
+
+<div class="tabs">
+  <a class="{{ 'active' if not status }}" href="{{ url_for('admin_dashboard') }}">الكل</a>
+  {% for key, label in STATUSES.items() %}
+  <a class="{{ 'active' if status == key }}" href="{{ url_for('admin_dashboard', status=key) }}">{{ label }} ({{ counts[key] }})</a>
+  {% endfor %}
+</div>
+
+{% if bookings %}
+<div class="table-box">
+  <table class="table">
+    <thead><tr><th>#</th><th>المريض</th><th>السن</th><th>أمراض مزمنة</th><th>التخصص</th><th>الموعد</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td class="text-muted">{{ b.id }}</td>
+        <td>{{ b.patient_name }}<br><small class="text-muted ltr">{{ b.phone }}</small></td>
+        <td>{{ b.age }}</td>
+        <td>{{ b.chronic }}</td>
+        <td>{{ b.spec_name }}<br><small class="text-muted">{{ b.doctor }}</small></td>
+        <td><span class="ltr">{{ b.day }}<br>{{ b.time }}</span></td>
+        <td><span class="badge-st st-{{ b.status }}">{{ STATUSES[b.status] }}</span></td>
+        <td class="text-nowrap">
+          <form method="post" class="d-inline">
+            <input type="hidden" name="action" value="update_status">
+            <input type="hidden" name="booking_id" value="{{ b.id }}">
+            {% if b.status != 'confirmed' %}<button class="btn btn-main btn-sm" name="status" value="confirmed">استقبال</button>{% endif %}
+            {% if b.status != 'cancelled' %}<button class="btn btn-line btn-sm" name="status" value="cancelled">إلغاء</button>{% endif %}
+          </form>
+          <form method="post" class="d-inline" onsubmit="return confirm('مسح الحجز نهائيًا؟')">
+            <input type="hidden" name="action" value="delete_booking">
+            <input type="hidden" name="booking_id" value="{{ b.id }}">
+            <button class="btn btn-danger-line btn-sm" title="مسح"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="box empty"><i class="bi bi-calendar"></i>لا توجد حجوزات.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "admin_base.html" %}
+{% block title %}التخصصات{% endblock %}
+{% block admin %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">التخصصات ({{ specialties|length }})</h4>
+  <a class="btn btn-main" href="{{ url_for('specialty_form') }}"><i class="bi bi-plus-lg"></i>إضافة تخصص</a>
+</div>
+{% if specialties %}
+<div class="table-box">
+  <table class="table">
+    <thead><tr><th>الدكتور</th><th>التخصص</th><th>سعر الكشف</th><th>الحجوزات</th><th>لينك العيادة</th><th></th></tr></thead>
+    <tbody>
+      {% for s in specialties %}
+      <tr>
+        <td><div class="doc">
+          {% if s.image %}<img class="doc-photo" style="width:40px;height:40px" src="{{ url_for('static', filename='uploads/' + s.image) }}" alt="">
+          {% else %}<span class="doc-photo" style="width:40px;height:40px;font-size:.8rem">{{ s.doctor|initials }}</span>{% endif %}
+          {{ s.doctor }}</div></td>
+        <td><i class="bi bi-{{ s.icon }} text-muted ms-1"></i>{{ s.name }}</td>
+        <td>{{ s.price }} ج</td>
+        <td>{{ s.total }}</td>
+        <td>{% if s.link %}<a href="{{ s.link }}" target="_blank">فتح <i class="bi bi-box-arrow-up-left"></i></a>{% else %}—{% endif %}</td>
+        <td class="text-nowrap">
+          <a class="btn btn-line btn-sm" href="{{ url_for('specialty_form', spec_id=s.id) }}"><i class="bi bi-pencil"></i></a>
+          <form method="post" class="d-inline" onsubmit="return confirm('حذف التخصص وكل حجوزاته؟')">
+            <input type="hidden" name="action" value="delete_specialty">
+            <input type="hidden" name="spec_id" value="{{ s.id }}">
+            <button class="btn btn-danger-line btn-sm"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="box empty"><i class="bi bi-hospital"></i>لا توجد تخصصات بعد.</div>
+{% endif %}
+{% endblock %}

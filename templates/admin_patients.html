@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% block title %}المرضى{% endblock %}
+{% block admin %}
+<h4 class="mb-3">المرضى المسجلين ({{ patients|length }})</h4>
+{% if patients %}
+<div class="table-box">
+  <table class="table">
+    <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>عدد الحجوزات</th><th></th></tr></thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td class="text-muted">{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td class="ltr">{{ p.phone }}</td>
+        <td class="ltr">{{ p.email }}</td>
+        <td>{{ p.total }}</td>
+        <td>
+          <form method="post" onsubmit="return confirm('حذف المريض وكل حجوزاته؟')">
+            <input type="hidden" name="action" value="delete_user">
+            <input type="hidden" name="user_id" value="{{ p.id }}">
+            <button class="btn btn-danger-line btn-sm"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="box empty"><i class="bi bi-people"></i>لا يوجد مرضى مسجلين.</div>
+{% endif %}
+{% endblock %}

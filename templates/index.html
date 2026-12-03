@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gx-lg-5 gy-4">
+      <div class="col-lg-7">
+        <h1>احجز موعدك مع <span>الطبيب المناسب</span><br>من غير انتظار</h1>
+        <p class="lead my-3">اختر التخصص، وحدّد اليوم والساعة اللي تناسبك، وهتوصلك حالة الحجز أول ما العيادة تأكده.</p>
+        <form class="search-form" action="{{ url_for('specialties') }}">
+          <input class="form-control" name="q" placeholder="ابحث بالتخصص أو اسم الدكتور">
+          <button class="btn btn-main"><i class="bi bi-search"></i>بحث</button>
+        </form>
+        <div class="numbers">
+          <div><b>{{ stats.specialties }}</b><small>تخصصات</small></div>
+          <div><b>{{ stats.bookings }}</b><small>حجز</small></div>
+          <div><b>{{ stats.patients }}</b><small>مريض مسجّل</small></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hours">
+          <h6><i class="bi bi-clock text-muted"></i>مواعيد العمل</h6>
+          <ul>
+            <li><span>السبت – الأربعاء</span><span class="ltr">10:00 – 13:30 · 17:00 – 20:30</span></li>
+            <li><span>الخميس</span><span class="ltr">10:00 – 13:30</span></li>
+            <li><span>الجمعة</span><span class="closed">مغلق</span></li>
+          </ul>
+          <div class="note"><i class="bi bi-info-circle me-1"></i>يُرجى الحضور قبل الموعد بـ 15 دقيقة ومعك أي تحاليل أو أشعة سابقة.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><h2>التخصصات</h2><p>أطباء متخصصون في أكثر من مجال.</p></div>
+      <a href="{{ url_for('specialties') }}">عرض الكل <i class="bi bi-arrow-left"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for s in specialties %}
+      <div class="col-md-6 col-lg-4">{% include "_spec_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="container">
+    <div class="section-title"><div><h2>طريقة الحجز</h2><p>ثلاث خطوات بسيطة.</p></div></div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="step"><b>01</b><h5>سجّل حسابك</h5><p>الاسم ورقم الهاتف والبريد الإلكتروني.</p></div></div>
+      <div class="col-md-4"><div class="step"><b>02</b><h5>اختر التخصص والموعد</h5><p>اكتب بيانات المريض واختر اليوم والساعة المتاحة.</p></div></div>
+      <div class="col-md-4"><div class="step"><b>03</b><h5>انتظر التأكيد</h5><p>العيادة تراجع الحجز وتؤكده، وتقدر تتابعه من «حجوزاتي».</p></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}غير موجود{% endblock %}
+{% block content %}
+<section class="auth"><div class="text-center">
+  <h1 class="display-3 fw-bold" style="color:var(--primary)">404</h1>
+  <p class="text-muted">الصفحة اللي بتدور عليها مش موجودة.</p>
+  <a class="btn btn-main" href="{{ url_for('index') }}">الرئيسية</a>
+</div></section>
+{% endblock %}
